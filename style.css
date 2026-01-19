@@ -1,0 +1,710 @@
+/* ================= GLOBAL ================= */
+html, body {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(180deg, #0f0c1d, #1b1630, #2a1f45);
+    color: #f5f3ff;
+}
+
+
+:root {
+    --lilac-100: #f5edff;
+    --lilac-200: #e9d5ff;
+    --lilac-300: #c4b5fd;
+    --lavender:  #a78bfa;
+    --deep-purple: #6d28d9;
+    --black-soft: #0f0f14;
+}
+/* Smooth font rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+}
+/* ===== WAKE UP SCREEN ===== */
+.wake-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.wake-box {
+    text-align: center;
+    color: white;
+    animation: fadeIn 1.2s ease;
+}
+
+.wake-box h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.wake-box p {
+    color: #b3b3b3;
+    margin-bottom: 20px;
+}
+
+.wake-box button {
+    background: #e50914;
+    padding: 14px 36px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.wake-box button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 20px rgba(229,9,20,0.8);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CINEMATIC INTRO ===== */
+.cinematic-text {
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+    color: #e50914;
+    opacity: 0;
+    animation: cinematicReveal 2s ease forwards;
+}
+
+@keyframes cinematicReveal {
+    0% {
+        opacity: 0;
+        letter-spacing: 20px;
+    }
+    100% {
+        opacity: 1;
+        letter-spacing: 4px;
+    }
+}
+/* ================= NETFLIX PROFILE IMAGE ================= */
+
+.home-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Outer red glow ring */
+.netflix-profile {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  padding: 6px;
+
+  background: linear-gradient(
+    135deg,
+    #ff1e1e,
+    #b30000
+  );
+
+  box-shadow:
+    0 0 25px rgba(229, 9, 20, 0.7),
+    0 0 60px rgba(229, 9, 20, 0.45);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  animation: floatImage 4s ease-in-out infinite;
+}
+
+/* Profile image */
+.netflix-profile img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+
+  background: #000;
+  border: 4px solid #000;
+}
+
+/* Hover intensifies glow */
+.netflix-profile:hover {
+  box-shadow:
+    0 0 40px rgba(229, 9, 20, 0.9),
+    0 0 90px rgba(229, 9, 20, 0.7);
+  transform: scale(1.06);
+  transition: 0.4s ease;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+
+/* NETFLIX N LOADER */
+.loader-bar {
+    width: 6px;
+    height: 80px;
+    background: #e50914;
+    animation: netflixWave 1.2s infinite ease-in-out;
+}
+
+.loader-bar:nth-child(1) { animation-delay: 0s; }
+.loader-bar:nth-child(2) { animation-delay: 0.15s; }
+.loader-bar:nth-child(3) { animation-delay: 0.3s; }
+.loader-bar:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes netflixWave {
+    0% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+    100% { transform: scaleY(0.3); }
+}
+
+/* NETFLIX COLORS */
+
+
+
+/* Smooth icon hover glow */
+button:hover {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+}
+
+/* Tooltip font and shadow for premium feel */
+span {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* style.css */
+#slider::-webkit-scrollbar {
+    display: none;
+}
+#slider {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;     /* Firefox */
+}
+/* ================= PREMIUM SOCIAL ICONS ================= */
+
+.social-icons {
+    display: flex;
+    gap: 18px;
+}
+
+/* Glassmorphism circle */
+.icon-wrapper {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+/* Delay animation for each icon */
+.icon-wrapper:nth-child(1) { animation-delay: 0.2s; }
+.icon-wrapper:nth-child(2) { animation-delay: 0.35s; }
+.icon-wrapper:nth-child(3) { animation-delay: 0.5s; }
+.icon-wrapper:nth-child(4) { animation-delay: 0.65s; }
+
+/* Icon image */
+.social-icon {
+    width: 22px;
+    height: 22px;
+    transition: transform 0.25s ease;
+}
+
+/* Hover zoom */
+.icon-wrapper:hover .social-icon {
+    transform: scale(1.2);
+}
+
+/* ================= BRAND GLOW EFFECTS ================= */
+
+/* LinkedIn */
+.icon-wrapper.linkedin:hover {
+    box-shadow: 0 0 18px rgba(10, 102, 194, 0.9);
+}
+
+/* GitHub */
+.icon-wrapper.github:hover {
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+}
+
+/* LeetCode */
+.icon-wrapper.leetcode:hover {
+    box-shadow: 0 0 18px rgba(255, 161, 22, 0.9);
+}
+
+/* HackerRank */
+.icon-wrapper.hackerrank:hover {
+    box-shadow: 0 0 18px rgba(0, 255, 136, 0.9);
+}
+
+/* ================= TOOLTIP ================= */
+
+.tooltip {
+    position: absolute;
+    top: -36px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    opacity: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.icon-wrapper:hover .tooltip {
+    opacity: 1;
+}
+/* ================= NETFLIX STYLE BUTTON ================= */
+
+.netflix-btn {
+    background: #e50914;
+    color: #ffffff;
+    padding: 14px 34px;
+    border-radius: 9999px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+/* Hover effect */
+.netflix-btn:hover,
+.wake-box button:hover {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+}
+
+
+/* Click (press) effect */
+.netflix-btn:active {
+    transform: scale(0.98);
+}
+.play-icon {
+    transition: transform 0.25s ease;
+}
+
+.netflix-btn:hover .play-icon {
+    transform: translateX(4px);
+}
+
+
+/* ================= FADE-IN ANIMATION ================= */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/*==================theme=======================*/
+body.light {
+    background: #f9fafb;
+    color: #111827;
+}
+
+body.light nav {
+    background: #ffffff;
+}
+
+body.light section {
+    background: #f9fafb !important;
+}
+
+/*============================skill cards*/
+.skill-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    padding: 24px;
+    border-radius: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: rotateX(6deg) rotateY(-6deg) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+/* ================= CURSOR GLOW ================= */
+
+#cursor-glow {
+    position: fixed;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    pointer-events: none;
+    filter: blur(12px);
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+/* ===== 3D GLASS CARD ===== */
+.glass-3d {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-3d:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 25px 50px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(167, 139, 250, 0.25);
+}
+
+
+.cinematic-title {
+    font-size: 3rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(40px);
+    color: white;
+    letter-spacing: 2px;
+    transition: all 0.9s ease;
+    text-shadow: 0 0 0 transparent;
+}
+
+.cinematic-title.show {
+    opacity: 1;
+    transform: translateY(0);
+    text-shadow:
+        0 0 12px var(--neon-cyan-soft),
+        0 0 30px var(--neon-cyan-glow);
+}
+
+/* Cyan underline */
+.cinematic-title::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 3px;
+    background: var(--neon-cyan);
+    margin: 12px auto 0;
+    border-radius: 10px;
+    box-shadow: 0 0 12px var(--neon-cyan-glow);
+}
+
+
+/* Red underline */
+.cinematic-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: #e50914;
+    margin: 12px auto 0;
+    border-radius: 10px;
+}
+
+/* ===== TOP NAV BAR ===== */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(0,0,0,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 9999;
+}
+
+/* Name on left */
+.brand {
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #000;
+  color: white;
+}
+
+/* ================= GLOBAL ================= */
+html, body {
+    scroll-behavior: smooth;
+}
+
+/* Whole page background */
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.35)),
+        linear-gradient(135deg, #f5edff, #e6d9ff, #c4b5fd);
+    background-attachment: fixed;
+    color: #ffffff;
+}
+
+
+/* ================= HEADER ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+
+  background: linear-gradient(
+    135deg,
+    #0f0a1f,
+    #1a1035,
+    #0b0618
+  );
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(167, 139, 250, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 48px;
+}
+
+/* Logo */
+.navbar .logo {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #c4b5fd;
+  letter-spacing: 0.5px;
+}
+
+/* Nav links */
+.navbar .nav-links a {
+  color: #d1d5db;
+  margin-left: 24px;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navbar .nav-links a:hover {
+  color: #a78bfa;
+}
+
+/* underline hover */
+.navbar .nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #a78bfa;
+  transition: width 0.3s ease;
+}
+
+.navbar .nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Sections */
+section {
+  min-height: 100vh;
+  padding: 100px 40px;
+}
+.tech-pill {
+    @apply px-4 py-1 rounded-full text-sm text-cyan-300
+           border border-cyan-400/40
+           bg-cyan-500/10
+           backdrop-blur-md;
+}
+/* Glass Button / Skill / Tech Tag */
+.glass-btn {
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #e0faff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        inset 0 0 12px rgba(255, 255, 255, 0.12),
+        0 0 14px rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+.glass-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 22px rgba(255, 255, 255, 0.4),
+        inset 0 0 16px rgba(255, 255, 255, 0.25);
+}
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 18px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    box-shadow: 0 10px 40px rgba(167, 139, 250, 0.25);
+}
+
+
+/* Skill Pill / Button */
+.skill-pill {
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #e9faff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(14px);
+    box-shadow:
+        inset 0 0 12px rgba(255,255,255,0.12),
+        0 0 14px rgba(255,255,255,0.15);
+    transition: all 0.3s ease;
+}
+
+.skill-pill:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 22px rgba(255,255,255,0.45),
+        inset 0 0 18px rgba(255,255,255,0.25);
+}
+
+/* Red → White glow heading */
+.red-glow {
+    color: #ff2f2f;
+    text-shadow:
+        0 0 6px rgba(255,255,255,0.6),
+        0 0 12px rgba(255,0,0,0.6);
+}
+.card-top-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0;               /* hidden initially */
+    opacity: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(255,255,255,0.95),
+        rgba(255,255,255,0.2)
+    );
+    box-shadow: 0 0 12px rgba(255,255,255,0.8);
+    border-radius: 20px 20px 0 0;
+    transition: all 0.6s ease;
+}
+#projects:target .card-top-line {
+    width: 100%;
+    opacity: 1;
+}
+
+.project-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.01)
+  );
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow:
+    0 0 35px var(--cyan-glow-soft),
+    inset 0 0 15px rgba(255,255,255,0.05);
+}
+
+/* ================= LILAC GRADIENT HEADING ================= */
+.lilac-heading {
+    background: linear-gradient(
+        90deg,
+        #e9d5ff,
+        #c4b5fd,
+        #a78bfa,
+        #c4b5fd,
+        #e9d5ff
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    animation: lilacFlow 6s ease infinite;
+
+    text-shadow:
+        0 0 12px rgba(196, 181, 253, 0.6),
+        0 0 24px rgba(167, 139, 250, 0.4);
+}
+
+@keyframes lilacFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+@keyframes floatSlow {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.float-image {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Remove unwanted gaps around wave */
+section img {
+  display: block;
+}
